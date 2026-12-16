@@ -1,7 +1,7 @@
 # Kaleido — ECharts SSR 图表渲染服务
 
 把结构化数据渲染成静态图片（PNG）的 HTTP 服务，供大模型调用。
-纯 JS（ECharts 5.6 SSR + resvg），零原生依赖，支持 **离线私有化部署**（欧拉 / 龙蜥等国产 Linux，x86_64）。
+纯 JS（ECharts 5.6 SSR + resvg），零原生依赖，支持 **离线私有化部署**（主流Linux,创信欧拉 / 龙蜥等国产 Linux，x86_64）。
 
 - 安装部署文档：`docs/DEPLOYMENT.md`
 - 接口文档：`docs/API.md`
