@@ -1,0 +1,48 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>背景 · WHY KALEIDO</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>01 — 需求起点</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>为什么需要 Kaleido</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>大模型不缺数据与代码，缺的是把数据直接变成图片的能力</Text>
+
+    {/* 正文 */}
+    <Box style={{ flex: 1, marginTop: 20, marginBottom: 24, flexDirection: 'column', gap: 13 }}>
+        {[
+            { t: '大模型画不出图', d: '能写文案、能写代码，却无法直接产出一张图片' },
+            { t: '前端图表库够不到', d: 'ECharts 等跑在浏览器，服务端无法直接出图' },
+            { t: '截图方案太重', d: '无头浏览器慢、依赖多，离线环境难以部署' },
+            { t: '内网访问受限', d: '私有环境不能访问公网 CDN 与在线服务' },
+            { t: '好看与合规难兼顾', d: '出图要统一、能私有部署，还要能并发调用' },
+        ].map((item, i) => (
+            <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+                <Box style={{ width: 44, height: 44, borderRadius: 10, background: '#175EEC', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>{i + 1}</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 20, flex: 1 }}>
+                    <Text style={{ fontSize: 21, color: '#12377F', fontWeight: 'bold', minWidth: 220 }}>{item.t}</Text>
+                    <Text style={{ fontSize: 18, color: '#6B7FA8', lineHeight: 1.5 }}>{item.d}</Text>
+                </Box>
+            </Box>
+        ))}
+
+        {/* 结论条 */}
+        <Box style={{ marginTop: 6, background: '#175EEC', borderRadius: 10, padding: '14px 24px', flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 24, height: 24 }} />
+            <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>结论：把出图变成一个可被大模型直接调用的 HTTP 服务</Text>
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>02 / 14</Text>
+    </Box>
+</Slide>

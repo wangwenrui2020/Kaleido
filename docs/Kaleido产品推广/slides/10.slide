@@ -1,0 +1,50 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>亮点六 · SECURITY</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>09 — 安全可追溯</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>安全与可追溯，细节到位</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>水印、防重命名、自动清理、参数校验，覆盖图片全生命周期</Text>
+
+    {/* 左编号块 + 右证据图 */}
+    <Box style={{ flex: 1, marginTop: 20, marginBottom: 24, flexDirection: 'row', gap: 28 }}>
+        {/* 左编号 */}
+        <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+            {[
+                { t: '水印通用', d: '斜向平铺，图表/表格通用，可自定义文字与角度' },
+                { t: '安全文件名', d: '标题 + 时间戳 + 随机串，可读又唯一' },
+                { t: '防重不覆盖', d: '独占创建 + 冲突重试，并发不重名' },
+                { t: '自动清理', d: '图片 TTL 到期清理，磁盘不膨胀' },
+                { t: '参数校验', d: '请求体限制 + 字段校验，防止滥用' },
+            ].map((x, i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                    <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#175EEC', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                        <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>{i + 1}</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 19, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                        <Text style={{ fontSize: 16, color: '#6B7FA8', lineHeight: 1.45, marginTop: 2 }}>{x.d}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+
+        {/* 右证据图 */}
+        <Box style={{ width: 440, background: '#E0ECFA', borderRadius: 12, padding: 12, justifyContent: 'center', alignItems: 'center' }}>
+            <Image src='assets/watermark-demo.png' style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · 右侧为带水印真实生成图</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>10 / 14</Text>
+    </Box>
+</Slide>

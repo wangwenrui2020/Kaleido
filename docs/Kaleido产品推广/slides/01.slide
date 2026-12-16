@@ -1,0 +1,39 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px',
+    background: 'linear-gradient(120deg, #0C265A 0%, #12377F 58%, #0C265A 100%)',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei',
+    position: 'relative', overflow: 'hidden',
+}}>
+    {/* 背景光晕氛围 */}
+    <Box style={{ position: 'absolute', top: 0, right: 0, width: 500, height: 500, borderRadius: 250, background: 'radial-gradient(circle, rgba(23,94,236,0.55) 0%, rgba(23,94,236,0) 70%)' }} />
+    <Box style={{ position: 'absolute', bottom: 0, left: 0, width: 480, height: 400, borderRadius: 240, background: 'radial-gradient(circle, rgba(143,189,245,0.30) 0%, rgba(143,189,245,0) 70%)' }} />
+    <Box style={{ position: 'absolute', top: 96, right: 96, width: 150, height: 4, background: 'rgba(143,189,245,0.5)' }} />
+
+    <Box style={{ position: 'relative', zIndex: 1, height: '100%', flexDirection: 'column', justifyContent: 'center', gap: 0 }}>
+        {/* 眉标 */}
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 26 }}>
+            <Box style={{ width: 34, height: 4, background: '#8FBDF5' }} />
+            <Text style={{ fontSize: 16, color: '#8FBDF5', letterSpacing: 4, fontWeight: 'bold' }}>ECHARTS SSR · CHART RENDERING SERVICE</Text>
+        </Box>
+
+        {/* 主标题 */}
+        <Text style={{ fontSize: 108, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.05, letterSpacing: 2 }}>Kaleido</Text>
+
+        {/* 中文标语 */}
+        <Text style={{ fontSize: 36, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.3, marginTop: 10 }}>让大模型说的话，直接变成图</Text>
+
+        {/* 副标题 */}
+        <Text style={{ fontSize: 20, color: '#C9DCF5', lineHeight: 1.6, marginTop: 20, maxWidth: 900 }}>
+            把结构化数据渲染成专业 PNG 图片的 HTTP 服务 · 离线私有化部署 · 纯 JS 零原生依赖
+        </Text>
+
+        {/* 标签墙 */}
+        <Box style={{ flexDirection: 'row', gap: 12, marginTop: 44 }}>
+            {['为大模型而生', '9 类图表 + 表格', '4 套主题 · 水印', '多进程高并发'].map(t => (
+                <Box key={t} style={{ padding: '10px 20px', borderRadius: 20, border: '1px solid rgba(143,189,245,0.55)', background: 'rgba(143,189,245,0.10)' }}>
+                    <Text style={{ fontSize: 15, color: '#EAF2FF', fontWeight: 'bold' }}>{t}</Text>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+</Slide>

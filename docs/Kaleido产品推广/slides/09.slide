@@ -1,0 +1,41 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>亮点五 · CONCURRENCY</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>08 — 工程能力</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>高并发与可靠性，跑满多核</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>cluster 多进程 + 限流保护 + 崩溃自愈，服务持续可用</Text>
+
+    {/* 分层能力 */}
+    <Box style={{ flex: 1, marginTop: 22, marginBottom: 24, flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
+        {[
+            { i: 'microchip', t: 'cluster 多进程', d: 'master fork 多个 worker 共享端口，请求自动分发，真正跑满多核' },
+            { i: 'shield', t: '限流保护', d: '单 worker 并发上限 + HTTP 429 限流，保护服务不雪崩' },
+            { i: 'puzzle-piece', t: '线程安全', d: '每个请求独立 init → 渲染 → dispose，无共享状态，互不干扰' },
+            { i: 'sync', t: '崩溃自愈', d: 'worker 异常退出自动拉起，渲染超时保护，服务持续可用' },
+        ].map((x, i) => (
+            <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 22, background: i % 2 === 0 ? '#E0ECFA' : '#F5F9FF', borderRadius: 12, padding: '16px 24px' }}>
+                <Box style={{ width: 50, height: 50, borderRadius: 10, background: '#175EEC', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                    <FAIcon name={x.i} style={{ fill: '#FFFFFF', width: 26, height: 26 }} />
+                </Box>
+                <Box style={{ flexDirection: 'row', alignItems: 'baseline', gap: 24, flex: 1 }}>
+                    <Text style={{ fontSize: 21, color: '#12377F', fontWeight: 'bold', minWidth: 180 }}>{x.t}</Text>
+                    <Text style={{ fontSize: 18, color: '#6B7FA8', lineHeight: 1.5 }}>{x.d}</Text>
+                </Box>
+            </Box>
+        ))}
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>09 / 14</Text>
+    </Box>
+</Slide>

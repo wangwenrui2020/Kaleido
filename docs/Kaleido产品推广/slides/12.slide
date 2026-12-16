@@ -1,0 +1,43 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>应用场景 · USE CASES</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>11 — 落地场景</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>从报表到大模型，处处用得上</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>凡是需要"数据出图"的地方，Kaleido 就是现成的出图引擎</Text>
+
+    {/* 2×3 场景卡片 */}
+    <Box style={{ flex: 1, marginTop: 24, marginBottom: 24, flexDirection: 'column', gap: 18 }}>
+        {[
+            [ { i: 'chart-line', t: '经营日报 / 周报', d: '指标数据自动生成配图，报告更直观' },
+              { i: 'comment', t: '大模型问答配图', d: '回答同步出图，表达更清晰' },
+              { i: 'tachometer', t: '监控看板快照', d: '指标定时出图，留存与分发便捷' } ],
+            [ { i: 'file-text', t: '自动化报告', d: '图表 + 表格 + 水印一次生成' },
+              { i: 'desktop', t: '数据大屏配图', d: '为私有化大屏提供出图引擎' },
+              { i: 'layer-group', t: '报表系统集成', d: '私有系统嵌入，统一视觉风格' } ],
+        ].map((row, ri) => (
+            <Box key={ri} style={{ flex: 1, flexDirection: 'row', gap: 18 }}>
+                {row.map((c, ci) => (
+                    <Box key={ci} style={{ flex: 1, background: ri === 0 ? '#E0ECFA' : '#F5F9FF', borderRadius: 12, padding: '20px 24px', flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
+                        <FAIcon name={c.i} style={{ fill: '#175EEC', width: 32, height: 32 }} />
+                        <Text style={{ fontSize: 21, color: '#12377F', fontWeight: 'bold' }}>{c.t}</Text>
+                        <Text style={{ fontSize: 16, color: '#6B7FA8', lineHeight: 1.5 }}>{c.d}</Text>
+                    </Box>
+                ))}
+            </Box>
+        ))}
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>12 / 14</Text>
+    </Box>
+</Slide>

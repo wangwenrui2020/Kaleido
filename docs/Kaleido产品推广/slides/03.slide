@@ -1,0 +1,52 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px',
+    background: 'linear-gradient(120deg, #0C265A 0%, #12377F 58%, #0C265A 100%)',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative', overflow: 'hidden',
+}}>
+    {/* 光晕 */}
+    <Box style={{ position: 'absolute', top: 0, right: 0, width: 460, height: 460, borderRadius: 230, background: 'radial-gradient(circle, rgba(23,94,236,0.5) 0%, rgba(23,94,236,0) 70%)' }} />
+
+    <Box style={{ position: 'relative', zIndex: 1, height: '100%', flexDirection: 'column' }}>
+        {/* 页眉 */}
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid rgba(143,189,245,0.4)' }}>
+            <Text style={{ fontSize: 14, color: '#8FBDF5', letterSpacing: 2 }}>定位 · WHAT IS KALEIDO</Text>
+            <Text style={{ fontSize: 14, color: '#8FBDF5', letterSpacing: 2 }}>02 — 一句话说清</Text>
+        </Box>
+
+        {/* 标题 */}
+        <Text style={{ fontSize: 36, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.25, marginTop: 26 }}>一句话说清 Kaleido</Text>
+
+        {/* 核心大字链路 */}
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 40, marginBottom: 30 }}>
+            <Box style={{ background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(143,189,245,0.55)', borderRadius: 16, padding: '26px 34px' }}>
+                <Text style={{ fontSize: 52, color: '#FFFFFF', fontWeight: 'bold' }}>JSON</Text>
+                <Text style={{ fontSize: 16, color: '#8FBDF5', marginTop: 4 }}>结构化指标数据</Text>
+            </Box>
+            <FAIcon name='arrow-right' style={{ fill: '#8FBDF5', width: 56, height: 56 }} />
+            <Box style={{ background: '#175EEC', borderRadius: 16, padding: '26px 34px' }}>
+                <Text style={{ fontSize: 40, color: '#FFFFFF', fontWeight: 'bold' }}>Kaleido</Text>
+                <Text style={{ fontSize: 16, color: '#DBE8FF', marginTop: 8 }}>SSR 渲染引擎</Text>
+            </Box>
+            <FAIcon name='arrow-right' style={{ fill: '#8FBDF5', width: 56, height: 56 }} />
+            <Box style={{ background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(143,189,245,0.55)', borderRadius: 16, padding: '26px 34px' }}>
+                <Text style={{ fontSize: 52, color: '#FFFFFF', fontWeight: 'bold' }}>PNG</Text>
+                <Text style={{ fontSize: 16, color: '#8FBDF5', marginTop: 4 }}>静态图片</Text>
+            </Box>
+        </Box>
+
+        {/* 三个要点 */}
+        <Box style={{ flexDirection: 'row', gap: 24, justifyContent: 'center' }}>
+            {[
+                { i: 'server', t: '一个 HTTP 接口', d: 'POST /api/render，JSON 入参' },
+                { i: 'image', t: '两种返回方式', d: 'base64 内联 / url 下载' },
+                { i: 'robot', t: '为大模型设计', d: '附调用契约提示词' },
+            ].map(x => (
+                <Box key={x.t} style={{ flex: 1, flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 8, padding: '20px 16px', background: 'rgba(255,255,255,0.06)', borderRadius: 12 }}>
+                    <FAIcon name={x.i} style={{ fill: '#8FBDF5', width: 34, height: 34 }} />
+                    <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>{x.t}</Text>
+                    <Text style={{ fontSize: 16, color: '#C9DCF5', lineHeight: 1.5 }}>{x.d}</Text>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+</Slide>

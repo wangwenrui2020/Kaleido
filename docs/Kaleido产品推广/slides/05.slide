@@ -1,0 +1,51 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>亮点一 · OFFLINE & PRIVATE</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>04 — 部署</Text>
+    </Box>
+
+    {/* 左标题色块 + 右内容 */}
+    <Box style={{ flex: 1, flexDirection: 'row', gap: 32, marginBottom: 24 }}>
+        {/* 左侧色块 */}
+        <Box style={{ width: 300, background: '#0C265A', borderRadius: 16, padding: '36px 30px', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 90, color: '#175EEC', fontWeight: 'bold', lineHeight: 1 }}>01</Text>
+                <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.35, marginTop: 18 }}>离线私有化<br />国产适配</Text>
+            </Box>
+            <Box style={{ borderTop: '1px solid rgba(143,189,245,0.4)', paddingTop: 18 }}>
+                <Text style={{ fontSize: 17, color: '#8FBDF5', lineHeight: 1.6 }}>一个离线包拷入内网即可运行，全程不联网，数据留在内网。</Text>
+            </Box>
+        </Box>
+
+        {/* 右侧内容 */}
+        <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', gap: 20 }}>
+            {[
+                { i: 'server', t: '国产系统适配', d: '支持 openEuler / Anolis 等国产 Linux，x86_64 架构' },
+                { i: 'cube', t: '零原生依赖', d: '纯 JS 技术栈，中文字体随项目携带，杜绝中文方块' },
+                { i: 'box', t: '离线包拷入即用', d: '联网机打包 → 内网解压，全程无需访问公网' },
+                { i: 'play', t: '一键启动运维简单', d: 'start.sh / systemd 双击式启动，崩溃自动拉起' },
+            ].map(x => (
+                <Box key={x.t} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 18, paddingBottom: 18, borderBottom: '1px solid #E0ECFA' }}>
+                    <Box style={{ width: 46, height: 46, borderRadius: 10, background: '#E0ECFA', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                        <FAIcon name={x.i} style={{ fill: '#175EEC', width: 24, height: 24 }} />
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 21, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                        <Text style={{ fontSize: 18, color: '#6B7FA8', lineHeight: 1.5, marginTop: 4 }}>{x.d}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>05 / 14</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,62 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>快速上手 · GET STARTED</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>12 — 接入</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>三步接入，十分钟出图</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>部署 → 启动 → 调用，从下载到出图一路顺畅</Text>
+
+    {/* 三步编号 + 命令 */}
+    <Box style={{ flex: 1, marginTop: 24, marginBottom: 24, flexDirection: 'row', gap: 24 }}>
+        {/* 左三步 */}
+        <Box style={{ width: 470, flexDirection: 'column', justifyContent: 'center', gap: 18 }}>
+            {[
+                { n: '01', t: '部署环境', d: '安装 Node.js + 中文字体' },
+                { n: '02', t: '解压启动', d: '拷入离线包，./start.sh' },
+                { n: '03', t: '调用接口', d: 'POST /api/render' },
+            ].map((x, i) => (
+                <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 18, background: '#E0ECFA', borderRadius: 12, padding: '18px 22px' }}>
+                    <Text style={{ fontSize: 34, color: '#175EEC', fontWeight: 'bold', lineHeight: 1 }}>{x.n}</Text>
+                    <Box>
+                        <Text style={{ fontSize: 21, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                        <Text style={{ fontSize: 16, color: '#6B7FA8', lineHeight: 1.4, marginTop: 3 }}>{x.d}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+
+        {/* 右命令块 */}
+        <Box style={{ flex: 1, justifyContent: 'center' }}>
+            <CodeBlock
+                code={`# 健康检查
+curl http://127.0.0.1:3000/health
+
+# 生成一张折线图
+curl -X POST http://127.0.0.1:3000/api/render \\
+  -H 'Content-Type: application/json' \\
+  -d '{"type":"chart","title":"趋势",
+       "data":{"charts":[...]}}'`}
+                language='bash'
+                width={660}
+                fontSize={16}
+            />
+            <Box style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <FAIcon name='check-circle' style={{ fill: '#175EEC', width: 22, height: 22 }} />
+                <Text style={{ fontSize: 17, color: '#12377F', fontWeight: 'bold' }}>环境变量灵活配置端口、并发、TTL、输出模式</Text>
+            </Box>
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>13 / 14</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,29 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px',
+    background: 'linear-gradient(120deg, #0C265A 0%, #12377F 58%, #0C265A 100%)',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative', overflow: 'hidden',
+}}>
+    {/* 光晕氛围 */}
+    <Box style={{ position: 'absolute', top: 0, right: 0, width: 520, height: 520, borderRadius: 260, background: 'radial-gradient(circle, rgba(23,94,236,0.5) 0%, rgba(23,94,236,0) 70%)' }} />
+    <Box style={{ position: 'absolute', bottom: 0, left: 0, width: 460, height: 420, borderRadius: 230, background: 'radial-gradient(circle, rgba(143,189,245,0.25) 0%, rgba(143,189,245,0) 70%)' }} />
+
+    <Box style={{ position: 'relative', zIndex: 1, height: '100%', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
+        <FAIcon name='chart-line' style={{ fill: '#8FBDF5', width: 60, height: 60 }} />
+        <Text style={{ fontSize: 20, color: '#8FBDF5', letterSpacing: 4, fontWeight: 'bold', marginTop: 24 }}>KALEIDO · ECHARTS SSR</Text>
+        <Text style={{ fontSize: 56, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.35, marginTop: 20 }}>让大模型的数据表达<br />图文并茂</Text>
+        <Text style={{ fontSize: 22, color: '#C9DCF5', lineHeight: 1.6, marginTop: 24 }}>开源 · 离线 · 专业 · 高并发</Text>
+
+        <Box style={{ flexDirection: 'row', gap: 16, marginTop: 44 }}>
+            {['离线私有化', '为大模型而生', '即刻接入'].map(t => (
+                <Box key={t} style={{ padding: '10px 24px', borderRadius: 22, border: '1px solid rgba(143,189,245,0.55)', background: 'rgba(143,189,245,0.10)' }}>
+                    <Text style={{ fontSize: 16, color: '#EAF2FF', fontWeight: 'bold' }}>{t}</Text>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 结尾落款 */}
+    <Box style={{ position: 'absolute', bottom: 40, left: 0, right: 0, alignItems: 'center' }}>
+        <Text style={{ fontSize: 14, color: '#8FBDF5', letterSpacing: 2 }}>Kaleido — 你的私有化出图引擎</Text>
+    </Box>
+</Slide>

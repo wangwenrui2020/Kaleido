@@ -1,0 +1,64 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>技术架构 · ARCHITECTURE</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>10 — 渲染链路</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>纯 JS 渲染链路，清晰可控</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>SSR → SVG → PNG，无原生依赖，全程 ECharts 引擎</Text>
+
+    {/* 横向流程链 */}
+    <Box style={{ flex: 1, marginTop: 26, marginBottom: 20, justifyContent: 'center' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            {[
+                { i: 'robot', t: '大模型', d: 'POST JSON' },
+                { i: 'filter', t: '参数校验', d: 'validate' },
+                { i: 'cog', t: '渲染调度', d: 'SSR' },
+                { i: 'image', t: 'SVG', d: 'renderToSVG' },
+                { i: 'file-image', t: 'PNG 输出', d: 'resvg' },
+            ].map((x, i) => (
+                <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 0 }}>
+                    <Box style={{ width: 172, flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 10 }}>
+                        <Box style={{ width: 74, height: 74, borderRadius: 16, background: i === 2 ? '#175EEC' : '#E0ECFA', justifyContent: 'center', alignItems: 'center' }}>
+                            <FAIcon name={x.i} style={{ fill: i === 2 ? '#FFFFFF' : '#175EEC', width: 34, height: 34 }} />
+                        </Box>
+                        <Text style={{ fontSize: 19, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                        <Text style={{ fontSize: 15, color: '#6B7FA8' }}>{x.d}</Text>
+                    </Box>
+                    {i < 4 && <FAIcon name='arrow-right' style={{ fill: '#8FBDF5', width: 34, height: 34 }} />}
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 底部三点说明 */}
+    <Box style={{ flexDirection: 'row', gap: 20, marginBottom: 24 }}>
+        {[
+            { t: 'cluster master', d: '分发请求到多 worker' },
+            { t: '独立渲染', d: '每请求 init → dispose，无共享状态' },
+            { t: '输出层', d: 'base64 回传 / 落盘安全命名 + 定时清理' },
+        ].map((x, i) => (
+            <Box key={i} style={{ flex: 1, background: '#E0ECFA', borderRadius: 12, padding: '16px 20px', flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+                <Box style={{ width: 32, height: 32, borderRadius: 8, background: '#175EEC', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                    <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>{i + 1}</Text>
+                </Box>
+                <Box>
+                    <Text style={{ fontSize: 17, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                    <Text style={{ fontSize: 15, color: '#6B7FA8', lineHeight: 1.4, marginTop: 2 }}>{x.d}</Text>
+                </Box>
+            </Box>
+        ))}
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>11 / 14</Text>
+    </Box>
+</Slide>

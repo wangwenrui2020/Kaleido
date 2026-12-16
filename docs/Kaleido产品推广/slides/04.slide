@@ -1,0 +1,48 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>总览 · SIX HIGHLIGHTS</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>03 — 核心亮点</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>六大核心亮点</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>从部署到渲染，从能力到安全，覆盖大模型出图的完整链路</Text>
+
+    {/* 2×3 编号卡片 */}
+    <Box style={{ flex: 1, marginTop: 24, marginBottom: 24, flexDirection: 'column', gap: 18 }}>
+        {[
+            [ { n: '01', i: 'server', t: '离线私有化', d: '国产系统适配，数据不出内网' },
+              { n: '02', i: 'chart-line', t: '图表全面', d: '9 类图表 + 多宫格 + 均线阈值' },
+              { n: '03', i: 'table', t: '表格专业', d: '四级字号、居中、红涨绿跌' } ],
+            [ { n: '04', i: 'robot', t: '大模型友好', d: '单接口 + 契约提示词 + 统一响应' },
+              { n: '05', i: 'cogs', t: '高并发高可靠', d: '多进程 + 限流 + 自动拉起' },
+              { n: '06', i: 'shield', t: '安全可追溯', d: '水印 + 防重命名 + 自动清理' } ],
+        ].map((row, ri) => (
+            <Box key={ri} style={{ flex: 1, flexDirection: 'row', gap: 18 }}>
+                {row.map(c => (
+                    <Box key={c.n} style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', background: '#E0ECFA', borderRadius: 12, padding: '18px 22px', position: 'relative' }}>
+                        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                            <Box style={{ width: 42, height: 42, borderRadius: 10, background: '#175EEC', justifyContent: 'center', alignItems: 'center' }}>
+                                <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>{c.n}</Text>
+                            </Box>
+                            <FAIcon name={c.i} style={{ fill: '#175EEC', width: 30, height: 30 }} />
+                        </Box>
+                        <Text style={{ fontSize: 23, color: '#12377F', fontWeight: 'bold' }}>{c.t}</Text>
+                        <Text style={{ fontSize: 17, color: '#6B7FA8', lineHeight: 1.5, marginTop: 6 }}>{c.d}</Text>
+                    </Box>
+                ))}
+            </Box>
+        ))}
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · ECharts SSR 图表渲染服务</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>04 / 14</Text>
+    </Box>
+</Slide>

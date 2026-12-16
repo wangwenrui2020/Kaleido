@@ -1,0 +1,49 @@
+<Slide style={{
+    width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF',
+    fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', position: 'relative',
+    display: 'flex', flexDirection: 'column',
+}}>
+    {/* 页眉 */}
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 12, borderBottom: '1px solid #C9DCF5', marginBottom: 24 }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>亮点三 · PRO TABLES</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8', letterSpacing: 2 }}>06 — 表格渲染</Text>
+    </Box>
+
+    {/* 标题 */}
+    <Text style={{ fontSize: 36, color: '#12377F', fontWeight: 'bold', lineHeight: 1.25 }}>专业表格，与图表同一套引擎</Text>
+    <Text style={{ fontSize: 19, color: '#6B7FA8', lineHeight: 1.5, marginTop: 8 }}>四级字号分级、全部居中、涨跌双色，复杂报表也清晰规整</Text>
+
+    {/* 左图 + 右文 */}
+    <Box style={{ flex: 1, marginTop: 20, marginBottom: 24, flexDirection: 'row', gap: 28 }}>
+        {/* 左图证据 */}
+        <Box style={{ flex: 1, background: '#E0ECFA', borderRadius: 12, padding: 12, justifyContent: 'center', alignItems: 'center' }}>
+            <Image src='assets/table-demo.png' style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        </Box>
+
+        {/* 右详述 */}
+        <Box style={{ width: 360, flexDirection: 'column', justifyContent: 'center', gap: 20 }}>
+            {[
+                { t: '四级字号', d: '标题 / 表头 / 单元格 / 副文本层次分明' },
+                { t: '全部居中', d: '标题、表头、单元格统一居中对齐' },
+                { t: '涨跌双色', d: '红涨绿跌 + 箭头，符合国内阅读习惯' },
+                { t: '复杂表头', d: '支持多行表头、单元格两行文本' },
+            ].map((x, i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                    <Box style={{ width: 34, height: 34, borderRadius: 8, background: '#175EEC', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
+                        <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>{i + 1}</Text>
+                    </Box>
+                    <Box>
+                        <Text style={{ fontSize: 19, color: '#12377F', fontWeight: 'bold' }}>{x.t}</Text>
+                        <Text style={{ fontSize: 16, color: '#6B7FA8', lineHeight: 1.5, marginTop: 3 }}>{x.d}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+
+    {/* 页脚 */}
+    <Box style={{ position: 'absolute', top: 670, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>KALEIDO · 以上为 Kaleido 真实生成图</Text>
+        <Text style={{ fontSize: 14, color: '#6B7FA8' }}>07 / 14</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,17 @@
+# 依赖目录（体积大，部署时用 npm install 还原）
+node_modules/
+
+# 运行日志
+logs/
+*.log
+
+# 运行时产物 / 临时文件
+output/*.miora
+.cache/
+.slidep/
+docs/Kaleido产品推广/.cache/
+docs/Kaleido产品推广/.slidep/
+
+# 系统文件
+.DS_Store
+Thumbs.db
